@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>人生时间线 2026-2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #f4f5f7;
+        --surface: #ffffff;
+        --surface-2: #eceef2;
+        --ink: #182036;
+        --ink-2: #4c556e;
+        --ink-3: #8a93a8;
+        --line: #dde1ea;
+        --accent: #5448c8;
+        --gold: #9a6a00;
+        --danger: #b3372e;
+        --ok: #2e7d4f;
+        --cat-apply: #5448c8;
+        --cat-schol: #9a6a00;
+        --cat-conf: #0e7c6b;
+        --cat-job: #1f6fb2;
+        --cat-berk: #003262;
+        --cat-world: #b03a5b;
+        --cat-visa: #66751f;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1120;
+          --surface: #161c30;
+          --surface-2: #1e2742;
+          --ink: #e8ebf4;
+          --ink-2: #a9b2c9;
+          --ink-3: #6e7891;
+          --line: #2a3350;
+          --accent: #9d94f2;
+          --gold: #e0aa3e;
+          --danger: #e88a7f;
+          --ok: #7cc79b;
+          --cat-apply: #9d94f2;
+          --cat-schol: #e0aa3e;
+          --cat-conf: #4cc2ae;
+          --cat-job: #6db3e8;
+          --cat-berk: #7fb2e5;
+          --cat-world: #e88bab;
+          --cat-visa: #b3c464;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Masthead ---------- */
+      .masthead { padding: 44px 0 8px; }
+      .masthead .range {
+        font-family: "Noto Serif SC", serif;
+        font-weight: 900;
+        font-size: clamp(30px, 6vw, 52px);
+        letter-spacing: .01em;
+        line-height: 1.15;
+        margin: 0;
+      }
+      .masthead .range .thin { color: var(--ink-3); font-weight: 600; }
+      .masthead h1 {
+        font-family: "Noto Serif SC", serif;
+        font-size: clamp(19px, 3.4vw, 26px);
+        font-weight: 700;
+        margin: 10px 0 0;
+      }
+      .masthead .profile { color: var(--ink-2); max-width: 46em; margin: 12px 0 0; font-size: 15px; }
+      .masthead .rule { height: 3px; background: var(--ink); margin: 26px 0 0; border-radius: 2px; }
+      .masthead .rule2 { height: 1px; background: var(--ink); margin-top: 3px; opacity: .45; }
+
+      .stats { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 18px 0 4px; }
+      .stat b { font-family: "Noto Serif SC", serif; font-size: 26px; font-weight: 900; display: block; line-height: 1.1; }
+      .stat span { font-size: 12.5px; color: var(--ink-2); }
+      .stat.warn b { color: var(--danger); }
+
+      /* ---------- Year at a glance ---------- */
+      .glance { margin: 22px 0 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 10px; }
+      .glance h2 { font-size: 13px; letter-spacing: .12em; color: var(--ink-2); margin: 0 0 12px; font-weight: 700; }
+      .glance-bars { display: flex; align-items: flex-end; gap: 6px; height: 92px; }
+      .gbar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; min-width: 0; }
+      .gbar .col { width: 100%; max-width: 44px; background: var(--surface-2); border-radius: 5px 5px 0 0; }
+      .gbar.hot .col { background: var(--accent); }
+      .gbar .n { font-size: 12px; font-weight: 700; }
+      .gbar .m { font-size: 11.5px; color: var(--ink-2); white-space: nowrap; }
+      .glance .today-note { font-size: 12.5px; color: var(--ink-3); margin: 8px 0 4px; }
+
+      /* ---------- Next up ---------- */
+      .nextup { margin: 26px 0 0; }
+      .nextup h2, .section-h { font-family: "Noto Serif SC", serif; font-size: 21px; font-weight: 700; margin: 0 0 4px; }
+      .nextup .sub { color: var(--ink-2); font-size: 13.5px; margin: 0 0 14px; }
+      .next-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 12px; }
+      .next-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+      .next-card .cd { font-family: "Noto Serif SC", serif; font-size: 24px; font-weight: 900; line-height: 1.15; }
+      .next-card .cd small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+      .next-card .t { font-weight: 700; font-size: 14.5px; margin-top: 4px; }
+      .next-card .d { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+
+      /* ---------- Controls ---------- */
+      .controls {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        padding: 14px 0 10px; margin-top: 30px;
+        border-bottom: 1px solid var(--line);
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 6px 14px; font-size: 13.5px; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 7px; min-height: 36px;
+        font-family: inherit;
+      }
+      .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
+      .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .chip[aria-pressed="true"] .dot { background: var(--bg); }
+      .chip .cnt { font-size: 11.5px; opacity: .65; }
+      .controls .row2 { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+      .search {
+        flex: 1 1 220px; display: flex; align-items: center; gap: 8px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px;
+      }
+      .search input { border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14.5px; width: 100%; min-height: 38px; }
+      .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); cursor: pointer; padding: 6px 4px; min-height: 36px; }
+      .toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+      .noresult { display: none; padding: 34px 0; text-align: center; color: var(--ink-2); }
+
+      /* ---------- Timeline ---------- */
+      .month { margin-top: 34px; }
+      .month-head {
+        display: flex; align-items: baseline; gap: 12px;
+        position: sticky; top: 118px; z-index: 10;
+        background: color-mix(in srgb, var(--bg) 90%, transparent);
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        padding: 6px 0 8px;
+      }
+      .month-head h3 { font-family: "Noto Serif SC", serif; font-size: 22px; font-weight: 900; margin: 0; }
+      .month-head .en { color: var(--ink-3); font-size: 12.5px; letter-spacing: .08em; }
+      .month-head .mc { margin-left: auto; font-size: 12.5px; color: var(--ink-2); }
+      .entries { border-top: 2px solid var(--ink); }
+      .entry {
+        display: grid; grid-template-columns: 74px 1fr auto; gap: 14px;
+        padding: 15px 4px; border-bottom: 1px solid var(--line); align-items: start;
+      }
+      .entry.past { opacity: .48; }
+      .entry .date { text-align: right; padding-top: 1px; }
+      .entry .date .day { font-family: "Noto Serif SC", serif; font-size: 25px; font-weight: 900; line-height: 1.05; }
+      .entry .date .day small { font-size: 14px; font-weight: 700; }
+      .entry .date .wd { font-size: 12px; color: var(--ink-2); }
+      .entry .date .approx { font-size: 12px; color: var(--gold); font-weight: 700; }
+      .entry .body { min-width: 0; }
+      .entry .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+      .cat { font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+      .cat i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+      .badge { font-size: 11px; font-weight: 700; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--ink-2); background: var(--surface); }
+      .badge.hard { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, var(--line)); }
+      .badge.tba { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+      .badge.conflict { color: var(--danger); }
+      .badge.inelig { color: var(--ink-3); }
+      .entry h4 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.45; }
+      .entry .note { margin: 3px 0 0; color: var(--ink-2); font-size: 13.5px; }
+      .entry .src { margin-top: 5px; font-size: 12.5px; color: var(--ink-3); }
+      .entry .src a { color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }
+      .entry .src a:hover { color: var(--accent); }
+      .entry .count { font-size: 12px; font-weight: 700; color: var(--danger); white-space: nowrap; text-align: right; margin-bottom: 6px; }
+      .entry .count.soon { color: var(--gold); }
+      .entry .count.far { color: var(--ink-3); font-weight: 500; }
+      .done-btn {
+        width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line);
+        background: var(--surface); color: transparent; cursor: pointer; font-size: 16px;
+        display: flex; align-items: center; justify-content: center; flex: none; margin: 2px 0 0 auto;
+      }
+      .done-btn[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+      .entry.done h4 { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--ink-2); }
+
+      /* ---------- Caveats ---------- */
+      .caveats { margin-top: 52px; }
+      .caveat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 16px; }
+      .caveat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+      .caveat h4 { margin: 0 0 8px; font-size: 15.5px; font-family: "Noto Serif SC", serif; }
+      .caveat p, .caveat li { font-size: 13.5px; color: var(--ink-2); }
+      .caveat p { margin: 0; }
+      .caveat ul { margin: 0; padding-left: 18px; }
+      .caveat li { margin: 3px 0; }
+      .caveat .src { font-size: 12px; margin-top: 10px; }
+      .caveat .src a { color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }
+
+      footer { margin-top: 56px; border-top: 2px solid var(--ink); padding: 18px 0 40px; color: var(--ink-2); font-size: 13px; }
+      footer p { margin: 4px 0; max-width: 62em; }
+
+      @media (max-width: 640px) {
+        .entry { grid-template-columns: 56px 1fr auto; gap: 10px; }
+        .entry .date .day { font-size: 21px; }
+        .month-head { top: 128px; }
+        .masthead { padding-top: 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <p class="range">2026<span class="thin"> 年 </span>12<span class="thin"> 月 — </span>2027<span class="thin"> 年 </span>9<span class="thin"> 月</span></p>
+        <h1>人生时间线 · 申请季与新学期</h1>
+        <p class="profile">王子涵（Zihan Wang）——港中深计算机工程本科，2026–27 学年在 UC Berkeley 参加 GLOBE 项目；Fall 2027 申请 EECS / CS / Robotics / AI 研究生，研究方向为 3D 视觉、3D Gaussian Splatting、机器人视觉与空间智能。这一页汇总这十个月里与申请、奖学金、学术会议、就业实习、Berkeley 日程和社会事件有关的关键日期。</p>
+        <div class="rule"></div><div class="rule2"></div>
+        <div class="stats" id="stats"></div>
+      </header>
+
+      <section class="glance" aria-label="全年密度一览">
+        <h2>十个月密度一览（条目数）</h2>
+        <div class="glance-bars" id="glanceBars"></div>
+        <p class="today-note" id="todayNote"></p>
+      </section>
+
+      <section class="nextup" aria-label="接下来最近的节点">
+        <h2>接下来最近的节点</h2>
+        <p class="sub">按今天起最近的硬截止与开放日排序，倒计时随打开日期自动计算。</p>
+        <div class="next-grid" id="nextGrid"></div>
+      </section>
+
+      <div class="controls" role="group" aria-label="筛选">
+        <div class="chips" id="chips"></div>
+        <div class="row2">
+          <label class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="q" type="search" placeholder="搜索：如 CVPR、Berkeley、奖学金、签证…" aria-label="搜索时间线" />
+          </label>
+          <label class="toggle"><input type="checkbox" id="hidePast" /> 隐藏已过期</label>
+          <label class="toggle"><input type="checkbox" id="hardOnly" /> 只看硬截止</label>
+        </div>
+      </div>
+
+      <main id="timeline"></main>
+      <p class="noresult" id="noresult">没有符合当前筛选的条目。试着放宽分类或清空搜索。</p>
+
+      <section class="caveats" aria-label="重点提醒">
+        <h2 class="section-h">行动前先看这几条</h2>
+        <div class="caveat-grid">
+          <div class="caveat">
+            <h4>GLOBE 身份用不了 Berkeley 的 CPT / OPT</h4>
+            <p>访问学生不是 Berkeley 的学位生：CPT 要求在学位项目全日制就读满一学年并经院系批准，OPT 是学位授予学校的毕业后工签。因此不能凭 GLOBE 身份做 2027 年暑期美国实习。Fall 2027 入学后时钟重新计算——CPT 一般要满一学年后（硕士最早多为 2028 年暑期），OPT 在完成学位后（12 个月，EECS/CS/Robotics 等 STEM 专业通常可再延 24 个月）。一切以录取学校的国际办公室答复为准。</p>
+            <p class="src">来源：<a href="https://internationaloffice.berkeley.edu/sites/default/files/working_in_the_us_sp25.pdf" target="_blank" rel="noopener">Berkeley International Office — Working in the US (PDF)</a> · <a href="https://extension.berkeley.edu/international/student-services/visa/" target="_blank" rel="noopener">Berkeley Extension 签证服务</a></p>
+          </div>
+          <div class="caveat">
+            <h4>F-1 签证时间线（Fall 2027 入学）</h4>
+            <p>拿到录取并提交资金证明后学校才发 I-20；随后缴 SEVIS I-901 费 $350、填 DS-160、缴 MRV 费 $185。签证最早可在 I-20 项目开始前 120 天签发，最早可提前 30 天入境。按 2027 年 8 月 25 日开学倒推：最早约 4 月 27 日可签发、约 7 月 26 日可入境。拿到 I-20 就尽快预约面签。</p>
+            <p class="src">来源：<a href="https://www.Belmont.edu/international-students/immigration/f-1.html" target="_blank" rel="noopener">Belmont University — F-1 说明</a> · <a href="https://pasadena.edu/academics/international-students/apply/visa.php" target="_blank" rel="noopener">Pasadena City College — Visa</a></p>
+          </div>
+          <div class="caveat">
+            <h4>日期有冲突的条目（以官网为准）</h4>
+            <ul>
+              <li>UIUC CS：旧来源作 12 月 1 日，官网已更新为 <b>12 月 15 日</b>。</li>
+              <li>CVPR 2027 会期：6 月 20–24 日与 6 月 20–25 日两种说法。</li>
+              <li>NYU Courant CS MS：Courant 作 2 月 12 日，GSAS 作 2 月 14 日，优先按 2 月 12 日准备。</li>
+              <li>CMU MS ECE：有「仅 12 月 15 日」与「12 月 15 日提前审阅 + 1 月 15 日最终」两种说法。</li>
+              <li>ICCV 2027 论文截止：尚未公布，3 月 1–8 日多个估计版本。</li>
+            </ul>
+          </div>
+          <div class="caveat">
+            <h4>尚未公布（TBA）的关键日期</h4>
+            <ul>
+              <li>ICCV 2027 论文截止（估计 2027 年 3 月初）。</li>
+              <li>NeurIPS 2027：城市、会期与截稿均未公布（截稿估计 5 月上中旬）。</li>
+              <li>CoRL 2027：日期、地点与截稿未公布（截稿估计 5 月下旬）。</li>
+              <li>Fall 2028 各校申请开放日（多为 2027 年 9 月，具体待公布）。</li>
+              <li>中国 2027 秋招各公司确切开放日期（字节/腾讯/阿里/华为/大疆/小鹏等只有滚动或往年模式）。</li>
+              <li>CSC 2027/28 各使领馆具体截止（官方门户在一次核查中无法打开）。</li>
+            </ul>
+          </div>
+          <div class="caveat">
+            <h4>资格不符的条目（列出只为避免误投）</h4>
+            <ul>
+              <li><b>NASA OSTEM 实习</b>：仅限美国公民。</li>
+              <li><b>AAUW 国际奖学金</b>：仅限女性、非美国公民，且 2027–28 起限首次攻读 STEM 硕士/博士——本档案不符合。</li>
+              <li><b>CSC / 国家留学基金</b>：主要面向来华留学的国际学生，中国籍学生相关性有限。</li>
+            </ul>
+          </div>
+          <div class="caveat">
+            <h4>考试：多数目标项目不需要 GRE</h4>
+            <p>Berkeley EECS、MIT、UCSD、UCLA 等对 Fall 2027 均不要求（甚至不接受）GRE，不要为不需要的考试投入时间。TOEFL iBT 全年可约考，成绩约 3 天出分、寄送学校约 4–16 个工作日，2 年有效。GRE 普通考试全年可约，官方成绩 8–10 天；Subject 考试窗口 2027 年 4 月 19 日–5 月 2 日、5 月 10 日出分——对 Fall 2027 申请已太晚。</p>
+            <p class="src">来源：<a href="https://www.ets.org/gre/test-takers/subject-tests/scores/get-scores.html" target="_blank" rel="noopener">ETS — GRE Subject 出分</a></p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>数据来源：2026 年 12 月 10 日的深度检索汇编，条目均附官方或一手来源链接。多数日期来自检索索引、未经逐一在官网实时复核；标注「待公布 · 估计」的为按往年模式推算，标注「日期有冲突」的以各条目所附官网为准——行动前请点开来源再确认一次。</p>
+        <p>页面上的勾选（标记已处理）只在本次打开期间有效，不会保存。</p>
+      </footer>
+    </div>
+
+    <script>
+      "use strict";
+      var CATS = {
+        apply: "申请",
+        schol: "奖学金",
+        conf: "学术会议",
+        job: "就业实习",
+        berk: "伯克利",
+        world: "社会事件",
+        visa: "考试签证"
+      };
+      var TYPES = { hard: "硬截止", open: "开放", event: "活动", notice: "通知", reply: "回复截止" };
+
+      /* Entries: d=start (ISO), e=end (ISO, optional), dl=display label override,
+         cat, t=title, n=note, ty=type, f=flags [tba|conflict|verify|inelig|calc|tracker],
+         s=source name, u=source url (may be "") */
+      var E = [
+        /* ============ 2026 年 12 月 ============ */
+        {d:"2026-12-01",cat:"apply",t:"UC Berkeley EECS MS/PhD 申请截止（20:59 PST）",n:"申请费 $135（美国）/ $155（国际，另加 4.22%）；GRE 不要求也不接受。",ty:"hard",s:"Berkeley EECS Admissions",u:"https://eecs.berkeley.edu/academics/graduate/research-programs/admissions/"},
+        {d:"2026-12-01",cat:"apply",t:"MIT EECS PhD 申请截止（23:59 ET）",n:"申请费 $90；不使用 GRE；不向外部申请者提供终端 MS。",ty:"hard",s:"MIT OGE",u:"https://oge.mit.edu/graduate-admissions/programs/"},
+        {d:"2026-12-01",cat:"schol",t:"香港博士奖学金 HKPFS 初审截止（中午 HKT）+ 港校主轮同日关闭",n:"HKPFS 2027/28 共 400 个名额，年津贴 HK$344,400 + 会议差旅 HK$14,400，最长 3 年；同日 HKU、CUHK 研究型主轮与 HKUST HKPFS 通道关闭，大学完整申请须于 23:59 HKT 前提交。",ty:"hard",s:"RGC HKPFS",u:"https://cerg1.ugc.edu.hk/hkpfs/"},
+        {d:"2026-12-01",cat:"apply",t:"Cornell Tech 优先轮截止（17:00 ET）",n:"优先轮可获全额奖学金考虑。",ty:"hard",s:"Cornell CS MEng",u:"https://www.cs.cornell.edu/masters-engineering-computer-science"},
+        {d:"2026-12-02",cat:"conf",t:"3DV 2027 最终录用通知",n:"3DV 2027 将于 2027 年 4 月 6–9 日在希腊塞萨洛尼基举行。",ty:"notice",s:"3DV 2027 Dates",u:"https://3dvconf.github.io/2027/dates/"},
+        {d:"2026-12-02",cat:"apply",t:"HKU 研究型第一轮 Clearing 开放",n:"Clearing 轮持续至 2027 年 4 月 30 日；同日 UCSD 申请费减免表已于 15:00 PST 关闭。",ty:"open",s:"HKU Graduate School",u:"https://gradsch.hku.hk/prospective_students/application/application_period"},
+        {d:"2026-12-04",cat:"conf",t:"RSS 2027 扩展摘要截止（23:59 AoE）",n:"Robotics: Science and Systems 2027，机器人方向核心会议。",ty:"hard",s:"RSS 2027 CFP",u:"https://roboticsconference.org/information/cfp/"},
+        {d:"2026-12-08",cat:"apply",t:"Stanford CS MS/PhD 申请截止",n:"2026 年 9 月 15 日开放；PhD 决定预计 2027 年 2 月、MS 3 月公布。",ty:"hard",s:"Stanford CS Admissions",u:"https://www.cs.stanford.edu/admissions-graduate-application-deadlines"},
+        {d:"2026-12-09",cat:"apply",t:"CMU MS Robotics (MSR) 最终截止（15:00 EST）",n:"提前轮 11 月 18 日（$80），最终轮申请费 $100；申请门户 9 月 9 日–12 月 9 日开放。",ty:"hard",s:"CMU Robotics Institute",u:"https://www.ri.cmu.edu/education/academic-programs/master-of-science-robotics/how-to-apply/"},
+        {d:"2026-12-11",cat:"world",t:"FIFA 女足世界杯 2027 决赛阶段抽签（里约）",n:"世界杯 2027 年 6 月 24 日–7 月 25 日在巴西举行，中国队与美国队均已出线。",ty:"event",s:"FIFA",u:"https://www.fifa.com/en/tournaments/mens/worldcup/2030/articles/everything-you-need-to-know"},
+        {d:"2026-12-12",cat:"apply",t:"NYU Courant CS PhD 申请截止",n:"",ty:"hard",s:"NYU GSAS",u:"https://gsas.nyu.edu/admissions/arc/programs/computer-science.html"},
+        {d:"2026-12-14",e:"2026-12-18",cat:"berk",t:"Berkeley 秋季学期期末考试周",n:"GLOBE 秋季学期收尾；12 月 19 日冬季毕业典礼。",ty:"event",s:"Berkeley Registrar 学年日历 (PDF)",u:"https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf"},
+        {d:"2026-12-14",cat:"conf",t:"AAAI-27 Camera-ready 截止",n:"AAAI-27 将于 2027 年 2 月 16–23 日在蒙特利尔举行；论文投稿已于 2026 年 7 月关闭。",ty:"hard",s:"AAAI-27",u:"https://aaai.org/conference/aaai/aaai-27/"},
+        {d:"2026-12-14",e:"2026-12-15",cat:"world",t:"G20 领导人峰会（迈阿密地区，美国任主席国）",n:"据 G20 研究组日历列示。",ty:"event",s:"Geopolitical Calendar 2027",u:"https://thebostonreport.com/world-news/geopolitical-calendar-2027/"},
+        {d:"2026-12-15",cat:"apply",t:"12 月 15 日截止高峰：UCLA CS、Michigan PhD、USC、UW、UPenn、Columbia、UIUC、CMU ECE",n:"同日截止：UCLA CS MS/PhD；Michigan CSE PhD（MS/MSE 为 1 月 15 日）；USC PhD 及 MS 奖学金考虑轮；UW Allen CSE PhD；UPenn PhD；Columbia CS PhD；UIUC Siebel CS（官网已由 12 月 1 日更新为 12 月 15 日，决定日 3 月 15 日）；CMU MS ECE 提前审阅。Berkeley MEng IEOR 优先轮亦在今日。",ty:"hard",f:["conflict"],s:"USC Viterbi Graduate Admission",u:"https://viterbigradadmission.usc.edu/"},
+        {d:"2026-12-16",cat:"apply",t:"UCSD CSE MS/PhD 申请截止（23:59 PST）",n:"9 月 2 日开放；GRE 不要求。同日 Georgia Tech ECE MS/PhD 截止（23:59 ET，硬性）。",ty:"hard",s:"UCSD CSE Admissions",u:"https://cse.ucsd.edu/graduate/admissions"},
+        {d:"2026-12-16",cat:"conf",t:"ICLR 2027 录用决定公布",n:"ICLR 2027 将于 2027 年 4 月 26–30 日在旧金山 Moscone 中心举行。",ty:"notice",s:"ICLR 2027 Dates",u:"https://iclr.cc/Conferences/2027/Dates"},
+        {d:"2026-12-19",cat:"berk",t:"Berkeley 冬季毕业典礼",n:"",ty:"event",s:"Berkeley Registrar 学年日历 (PDF)",u:"https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf"},
+        {d:"2026-12-31",cat:"apply",t:"CUHK MSc AI 本轮截止",n:"CUHK MSc AI 后续还有 2027 年 2 月 28 日最终轮；学费 HK$395,000（1.5 年全日制），设有 Admission Scholarship 等奖学金、无单独截止日公布。",ty:"hard",s:"CUHK GS — MSc AI",u:"https://www.gs.cuhk.edu.hk/programmes/engineering/msc-artificial-intelligence"},
+        {d:"2026-12-31",cat:"conf",t:"ICML 2027 OpenReview 账号截止（AoE）+ ICRA 期刊转投截止",n:"ICML 投稿 2027 年 1 月 8 日开放；没有 OpenReview 账号将无法投稿。",ty:"hard",s:"ICML 2027 CFP",u:"https://icml.cc/Conferences/2027/CallForPapers"},
+
+        /* ============ 2027 年 1 月 ============ */
+        {d:"2027-01-01",e:"2027-01-03",cat:"world",t:"元旦假期（美国 1 月 1 日；中国 1 月 1–3 日）",n:"中国 2027 年放假安排由国务院办公厅 2026 年 11 月 5 日通知公布。",ty:"event",s:"中国政府网（国务院通知）",u:"https://english.www.gov.cn/policies/latestreleases/202611/06/content_WS6aed74dcc6d00ca5f9a0e22e.html"},
+        {d:"2027-01-04",cat:"apply",t:"HKU 工学院 MSc 主轮截止（中午 HKT）",n:"含 Robotics / Intelligent Systems 等方向；Clearing 轮至 2027 年 4 月 9 日中午。",ty:"hard",s:"HKU Graduate School",u:"https://gradsch.hku.hk/prospective_students/application/application_period"},
+        {d:"2027-01-06",cat:"apply",t:"UC Berkeley MEng (EECS) 申请截止（20:59 PST）",n:"单一截止日，截止后开始审阅；IEOR MEng 最终轮同日截止（优先轮 2026 年 12 月 15 日），决定于 4 月初前公布。本窗口内最重要的美国申请节点之一。",ty:"hard",s:"Berkeley EECS MEng",u:"https://eecs.berkeley.edu/academics/graduate/industry-programs/meng"},
+        {d:"2027-01-06",cat:"apply",t:"UCSD ECE MS 申请截止（23:59 加州时间）",n:"来自二级来源，行动前请在 UCSD ECE 官网复核。",ty:"hard",f:["verify"],s:"UCSD CSE Admissions（ECE 页待核实）",u:"https://cse.ucsd.edu/graduate/admissions"},
+        {d:"2027-01-06",cat:"apply",t:"Oxford MSc Advanced CS 最终截止（英国中午）+ Cambridge 部分课程资助截止",n:"按 1 月截止提交可自动进入 Clarendon 奖学金考虑；Advanced CS 2027/28 海外学费 £46,350。",ty:"hard",s:"University of Oxford / Cambridge CDH",u:"https://www.cdh.cam.ac.uk/mphil/how-to-apply/"},
+        {d:"2027-01-08",cat:"conf",t:"ICML 2027 投稿开放",n:"",ty:"open",s:"ICML 2027 CFP",u:"https://icml.cc/Conferences/2027/CallForPapers"},
+        {d:"2027-01-12",cat:"berk",t:"Berkeley 春季学期开始；GLOBE 春季学期起（1 月 12 日–5 月 14 日）",n:"正式上课 1 月 19 日；NTUST 版 GLOBE 日程作 1 月 10 日–5 月 15 日。",ty:"event",s:"Berkeley GLOBE — Visiting Students",u:"https://globe.berkeley.edu/visiting-students/"},
+        {d:"2027-01-14",cat:"conf",t:"ICML 2027 摘要截止（23:59 AoE）",n:"全文截止 1 月 22 日，均为严格截止。",ty:"hard",s:"ICML 2027 CFP",u:"https://icml.cc/Conferences/2027/CallForPapers"},
+        {d:"2027-01-15",cat:"apply",t:"USC MS 最终截止、Michigan MS/MSE、Columbia MS 优先轮",n:"USC 决定自 1 月起陆续公布至 6 月。CMU MS ECE 最终截止据 CMU CyLab 2026 年 11 月 18 日消息亦为今日（与「仅 12 月 15 日」说法冲突，请在 ECE 官网复核）。",ty:"hard",f:["conflict"],s:"CMU ECE Admissions",u:"https://www.ece.cmu.edu/admissions/index.html"},
+        {d:"2027-01-18",cat:"world",t:"Martin Luther King Jr. Day（美国联邦假日，Berkeley 放假）",n:"同日 CUHK 授课型硕士最终轮截止（MSc AI & Communication 除外，该项目为 3 月 31 日）。",ty:"event",s:"CUHK Graduate School",u:"https://www.gs.cuhk.edu.hk/admissions/research-postgraduate"},
+        {d:"2027-01-19",cat:"berk",t:"Berkeley 春季学期正式上课",n:"",ty:"event",s:"Berkeley Registrar 学年日历 (PDF)",u:"https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf"},
+        {d:"2027-01-21",cat:"conf",t:"SIGGRAPH 2027 技术论文投稿表截止（22:00 UTC）",n:"论文全文截止 1 月 28 日 22:00 UTC。",ty:"hard",s:"SIGGRAPH 2027 Technical Papers",u:"https://s2027.siggraph.org/program/technical-papers/"},
+        {d:"2027-01-22",cat:"conf",t:"ICML 2027 全文截止（23:59 AoE，严格）",n:"决定 2027 年 5 月 3 日公布；会议 7 月 31 日–8 月 6 日在里约热内卢 Riocentro 举行。",ty:"hard",s:"ICML 2027 CFP",u:"https://icml.cc/Conferences/2027/CallForPapers"},
+        {d:"2027-01-25",cat:"conf",t:"CVPR 2027 审稿意见发布，Rebuttal 开始（至 2 月 1 日）",n:"最终决定 2 月 25 日。",ty:"notice",s:"CVPR 2027 CFP",u:"https://cvpr.thecvf.com/Conferences/2027/CallForPapers"},
+        {d:"2027-01-25",cat:"berk",t:"Berkeley 访问学生 Info Session",n:"后续场次：3 月 1 日、3 月 29 日、5 月 3 日、6 月 1 日。",ty:"event",s:"Berkeley GLOBE — Visiting Students",u:"https://globe.berkeley.edu/visiting-students/"},
+        {d:"2027-01-26",cat:"apply",t:"Cornell Tech Round 2 截止",n:"之后为滚动轮，至 2027 年 4 月 1 日。",ty:"hard",s:"Cornell CS MEng",u:"https://www.cs.cornell.edu/masters-engineering-computer-science"},
+        {d:"2027-01-26",e:"2027-01-29",cat:"job",t:"Berkeley 春季 STEM 招聘会（Field House，12:00–18:00）",n:"招聘会报名 2026 年 11 月 2 日已开放，各场次开始前 2 周关闭报名。Extension / 访问学生能否使用 Berkeley 求职服务需向 GLOBE advisor 确认。",ty:"event",s:"Berkeley Career Engagement",u:"https://career.berkeley.edu/employers/recruit-at-cal/recruitment-events-and-career-fairs/"},
+        {d:"2027-01-26",e:"2027-04-22",cat:"job",t:"Berkeley 春季校内面试期（OCI）",n:"",ty:"event",s:"Berkeley Career Engagement — On-Campus Interviews",u:"https://career.berkeley.edu/employers/recruit-at-cal/on-campus-interviews/"},
+        {d:"2027-01-27",cat:"apply",t:"Oxford MSc Mathematics and Foundations of CS 截止（英国中午）",n:"",ty:"hard",s:"University of Oxford",u:"https://www.ox.ac.uk/admissions/graduate/courses/msc-mathematics-and-foundations-of-computer-science"},
+        {d:"2027-01-28",cat:"conf",t:"SIGGRAPH 2027 技术论文全文截止（22:00 UTC）",n:"通知/Rebuttal 在 3 月（追踪站作 3 月 8 日/15 日）；Camera-ready 5 月 11 日（追踪站）。",ty:"hard",s:"SIGGRAPH 2027 Technical Papers",u:"https://s2027.siggraph.org/program/technical-papers/"},
+        {d:"2027-01-31",cat:"conf",t:"ICRA 2027 录用通知",n:"终稿提交 2 月 6 日开放；作者注册 3 月 5 日截止。",ty:"notice",s:"ICRA 2027 CFP",u:"https://2027.ieee-icra.org/contribute/call-for-icra-2027-papers-now-accepting-submissions/"},
+
+        /* ============ 2027 年 2 月 ============ */
+        {d:"2027-02-01",cat:"apply",t:"Cornell CS MEng (Ithaca)、UPenn 硕士常规轮、Georgia Tech MS Robotics/CS、Northwestern MS Robotics 推荐截止",n:"Cornell MEng 不接受迟交，审阅约 6–8 周、录取后约 1 个月内回复；UPenn 硕士（含 GRASP Robotics MSE）常规轮 23:59 EST 截止、滚动审阅、4 月 1 日前出全部决定；Northwestern MS Robotics 最终轮为 4 月 30 日。",ty:"hard",s:"Northwestern Robotics Admissions",u:"https://www.mccormick.northwestern.edu/robotics/admissions/"},
+        {d:"2027-02-01",dl:"2027 年 2 月（日期待定）",cat:"apply",t:"Stanford CS PhD 决定预计公布（MS 为 3 月）",n:"",ty:"notice",f:["tba"],s:"Stanford CS Admissions",u:"https://www.cs.stanford.edu/admissions-graduate-application-deadlines"},
+        {d:"2027-02-05",cat:"conf",t:"RSS 2027 Stage 1 决定",n:"Rebuttal 2 月 12 日，Stage 2 决定 2 月 26 日。",ty:"notice",s:"RSS 2027 CFP",u:"https://roboticsconference.org/information/cfp/"},
+        {d:"2027-02-05",e:"2027-02-13",cat:"world",t:"春节假期（2 月 6 日羊年春节，共 9 天）",n:"调休补班：1 月 31 日、2 月 14 日上班。回国过年与探亲行程按此安排。",ty:"event",s:"中国政府网（国务院通知）",u:"https://english.www.gov.cn/policies/latestreleases/202611/06/content_WS6aed74dcc6d00ca5f9a0e22e.html"},
+        {d:"2027-02-06",cat:"conf",t:"ICRA 2027 终稿提交开放",n:"",ty:"open",s:"ICRA 2027 CFP",u:"https://2027.ieee-icra.org/contribute/call-for-icra-2027-papers-now-accepting-submissions/"},
+        {d:"2027-02-12",cat:"conf",t:"RSS 2027 Rebuttal 截止",n:"",ty:"hard",s:"RSS 2027 CFP",u:"https://roboticsconference.org/information/cfp/"},
+        {d:"2027-02-12",cat:"apply",t:"NYU Courant CS MS 截止",n:"GSAS 页面作 2 月 14 日——两处不一致，按 2 月 12 日准备。同日批次：NYU Tandon MS 最终截止与 Columbia MS 最终截止均为 2 月 15 日。",ty:"hard",f:["conflict"],s:"NYU GSAS",u:"https://gsas.nyu.edu/admissions/arc/programs/computer-science.html"},
+        {d:"2027-02-15",cat:"world",t:"Presidents' Day（美国联邦假日，Berkeley 放假）",n:"同日 Columbia CS MS 与 NYU Tandon MS 最终截止。",ty:"event",s:"Berkeley Registrar 学年日历 (PDF)",u:"https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf"},
+        {d:"2027-02-15",cat:"conf",t:"3DV 2027 Nectar Track 截止",n:"",ty:"hard",s:"3DV 2027 Dates",u:"https://3dvconf.github.io/2027/dates/"},
+        {d:"2027-02-17",cat:"conf",t:"ICCV 2027 Workshop 提案截止（AoE）",n:"Workshop 通知 3 月 24 日；Demo 截止 7 月 15 日。",ty:"hard",s:"ICCV 2027 Dates",u:"https://iccv.thecvf.com/Conferences/2027/Dates"},
+        {d:"2027-02-18",e:"2027-02-19",cat:"apply",t:"CUHK CSE MPhil/PhD 第二轮面试",n:"第二轮申请 2026 年 10 月 7 日–2027 年 1 月 12 日；第三轮 1 月 13 日–3 月 31 日，面试 4 月 30 日。",ty:"event",s:"CUHK CSE Admissions",u:"https://www.cse.cuhk.edu.hk/admission/mphil-phd/regular-admission/"},
+        {d:"2027-02-25",cat:"conf",t:"CVPR 2027 最终决定公布",n:"",ty:"notice",s:"CVPR 2027 CFP",u:"https://cvpr.thecvf.com/Conferences/2027/CallForPapers"},
+        {d:"2027-02-26",cat:"job",t:"Google PhD Research Intern（Summer 2027）申请窗口关闭",n:"项目满员可能提前关闭；Hardware Engineering Intern, PhD 同日。注意 GLOBE 身份的 CPT/OPT 限制（见页面下方提醒）。",ty:"hard",s:"Google Careers — PhD Research Intern",u:"https://www.google.com/about/careers/applications/jobs/results/86701057991680710"},
+        {d:"2027-02-26",cat:"conf",t:"RSS 2027 Stage 2 决定",n:"终稿 4 月 16 日，录用通知 4 月 30 日，Camera-ready 5 月 14 日。",ty:"notice",s:"RSS 2027 CFP",u:"https://roboticsconference.org/information/cfp/"},
+        {d:"2027-02-28",cat:"apply",t:"CUHK MSc AI 最终轮截止",n:"同日 Northwestern MS 滚动批节点（2 月 28 日前提交 → 3 月 31 日决定）；Northwestern MS Computer Engineering 约在 2 月最后一周截止（追踪站数据，不确定）。",ty:"hard",f:["verify"],s:"CUHK GS — MSc AI",u:"https://www.gs.cuhk.edu.hk/programmes/engineering/msc-artificial-intelligence"},
+        {d:"2027-02-12",dl:"2027 年 2 月中（以使领馆通知为准）",cat:"schol",t:"CSC Type A（使领馆渠道）通常 2 月中截止",n:"如悉尼总领馆作 2 月 12 日、另一来源作 2 月 15 日——须以具体使领馆官方通知为准；Type B（院校渠道）为 2026 年 12 月–2027 年 4 月各校不一。注意：CSC 主要面向来华留学的国际学生，中国籍学生相关性有限。",ty:"hard",f:["verify"],s:"CSC（二级来源，官方门户待核实）",u:""},
+        {d:"2027-02-15",dl:"2027 年 2 月",cat:"berk",t:"Berkeley 暑期课程报名开放；研究生宿舍申请门户 2 月中开放",n:"研究生宿舍无官方截止日、全年滚动，先到先得，Offer 通常须在 7 天内接受。",ty:"open",s:"Berkeley Summer Sessions / Housing",u:"https://summer.berkeley.edu/"},
+
+        /* ============ 2027 年 3 月 ============ */
+        {d:"2027-03-01",cat:"apply",t:"HKUST 授课型 MSc Round 2 截止",n:"Round 3（本地）为 6 月 1 日；研究型 Offer 自 2026 年 9 月起滚动发放至 2027 年 8 月，注册在 8 月中。",ty:"hard",s:"HKUST Science — PG Admissions",u:"https://science.hkust.edu.hk/academic_programs/postgrad_prog/research_postgraduate/admissions"},
+        {d:"2027-03-01",cat:"conf",t:"IROS 2027 论文截止（IEEE RAS 日历）",n:"截至 2026 年 11 月，IROS 2027 正式 CFP 尚未发布——日期按 IEEE RAS 日历，CFP 发布后复核。会议 9 月 27 日–10 月 1 日在佛罗伦萨举行。",ty:"hard",f:["verify"],s:"IROS 2027",u:"https://2027.ieee-iros.org/"},
+        {d:"2027-03-01",cat:"job",t:"NASA OSTEM 暑期实习截止（23:59 EST）——仅限美国公民",n:"本档案不符合资格，列出仅为避免误投；Fall 2027 轮为 5 月 24 日。",ty:"hard",f:["inelig"],s:"NASA Internship Programs",u:"https://www.nasa.gov/learning-resources/internship-programs/"},
+        {d:"2027-03-01",cat:"berk",t:"Berkeley 访问学生 Info Session",n:"",ty:"event",s:"Berkeley GLOBE — Visiting Students",u:"https://globe.berkeley.edu/visiting-students/"},
+        {d:"2027-03-05",cat:"conf",t:"ICRA 2027 作者注册截止",n:"早鸟注册至 3 月 31 日，标准注册至 5 月 14 日。",ty:"hard",s:"ICRA 2027 CFP",u:"https://2027.ieee-icra.org/contribute/call-for-icra-2027-papers-now-accepting-submissions/"},
+        {d:"2027-03-05",dl:"2027 年 3 月初（估计）",cat:"conf",t:"ICCV 2027 论文截止——尚未公布",n:"截至 2026 年 12 月官方未公布；外界估计在 3 月 1–8 日之间（3 月 5/6/7/8 日多个版本）。ICCV 2027 将于 10 月 3–7 日在香港会展中心举行。",ty:"hard",f:["tba"],s:"ICCV 2027 Dates",u:"https://iccv.thecvf.com/Conferences/2027/Dates"},
+        {d:"2027-03-08",dl:"2027 年 3 月 8 日 / 15 日",cat:"conf",t:"SIGGRAPH 2027 通知与 Rebuttal（追踪站日期）",n:"官方页面未确认，行动前复核。",ty:"notice",f:["tracker"],s:"SIGGRAPH 2027 Technical Papers",u:"https://s2027.siggraph.org/program/technical-papers/"},
+        {d:"2027-03-22",e:"2027-03-26",cat:"berk",t:"Berkeley 春假（3 月 22–25 日 + 3 月 26 日假期）",n:"",ty:"event",s:"Berkeley Registrar 学年日历 (PDF)",u:"https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf"},
+        {d:"2027-03-24",cat:"conf",t:"ICCV 2027 Workshop 通知",n:"",ty:"notice",s:"ICCV 2027 Dates",u:"https://iccv.thecvf.com/Conferences/2027/Dates"},
+        {d:"2027-03-29",cat:"berk",t:"Berkeley 访问学生 Info Session",n:"",ty:"event",s:"Berkeley GLOBE — Visiting Students",u:"https://globe.berkeley.edu/visiting-students/"},
+        {d:"2027-03-30",cat:"apply",t:"UT Austin CS PhD 决定公布（MS 为 4 月 1 日）",n:"校内项目 2026 年 10 月 15 日开放、申请 12 月 15 日截止、推荐信 12 月 20 日；在线 MSCS 为另一项目（优先 3 月 15 日、最终 4 月 15 日），勿混淆。",ty:"notice",s:"UT Austin CS — Apply",u:"https://www.cs.utexas.edu/graduate/apply"},
+        {d:"2027-03-31",cat:"apply",t:"CUHK 研究型 Clearing 截止；MSc AI & Communication 截止",n:"同日 ICRA 2027 早鸟注册截止；Northwestern MS 滚动批（2 月 28 日提交）今日出决定。",ty:"hard",s:"CUHK Graduate School",u:"https://www.gs.cuhk.edu.hk/admissions/research-postgraduate"},
+        {d:"2027-03-01",dl:"2027 年 3 月内",cat:"schol",t:"ETH Zurich 决定 3 月底前公布；ESOP 结果 3 月底",n:"ESOP 每年约 60 个名额，每学期 CHF 13,500 + 学费减免，只能在 ETH MSc 第一窗口（2026 年 11 月 1–30 日）内随申请提交。同月 Stanford MS 决定预计公布；AAUW 2027–28 通知亦在 3 月（本档案不符合资格）。",ty:"notice",s:"ETH — Excellence Scholarship (ESOP)",u:"https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"},
+
+        /* ============ 2027 年 4 月 ============ */
+        {d:"2027-04-01",cat:"apply",t:"Cornell Tech 滚动轮截止；UT Austin MS 决定公布",n:"",ty:"hard",s:"Cornell CS MEng",u:"https://www.cs.cornell.edu/masters-engineering-computer-science"},
+        {d:"2027-04-03",e:"2027-04-05",cat:"world",t:"清明节假期",n:"",ty:"event",s:"中国政府网（国务院通知）",u:"https://english.www.gov.cn/policies/latestreleases/202611/06/content_WS6aed74dcc6d00ca5f9a0e22e.html"},
+        {d:"2027-04-06",e:"2027-04-09",cat:"conf",t:"3DV 2027 · 希腊塞萨洛尼基",n:"三维视觉方向会议，与 3DGS / 重建方向直接相关。",ty:"event",s:"3DV 2027 Dates",u:"https://3dvconf.github.io/2027/dates/"},
+        {d:"2027-04-09",cat:"apply",t:"HKU 工学院 MSc Clearing 截止（中午 HKT）",n:"",ty:"hard",s:"HKU Graduate School",u:"https://gradsch.hku.hk/prospective_students/application/application_period"},
+        {d:"2027-04-15",cat:"apply",t:"CGS April 15：带资助 Fall PhD Offer 回复截止（23:59，Offer 学校时区）",n:"决定日——按 Council of Graduate Schools 的 April 15 Resolution，带经济资助的秋季 Offer 在此之前无需回复。注意：该约定只覆盖资助类 Offer，硕士纯录取 Offer 可能有更早的回复截止，以每封 Offer 信为准；Michigan MS 回复截止为 5 月 1 日。",ty:"reply",s:"Cornell Graduate School — Accepting an Offer",u:"https://gradschool.cornell.edu/admissions/admitted-students/accepting-deferring-and-re-applying/"},
+        {d:"2027-04-16",cat:"conf",t:"RSS 2027 终稿截止",n:"",ty:"hard",s:"RSS 2027 CFP",u:"https://roboticsconference.org/information/cfp/"},
+        {d:"2027-04-18",cat:"world",t:"法国总统大选第一轮（暂定，第二轮 5 月 2 日）",n:"据地缘政治日历列示，临近时再核实。",ty:"event",f:["verify"],s:"Geopolitical Calendar 2027",u:"https://thebostonreport.com/world-news/geopolitical-calendar-2027/"},
+        {d:"2027-04-19",e:"2027-05-02",cat:"visa",t:"GRE Subject 考试窗口（5 月 10 日出分）",n:"对 Fall 2027 申请已太晚；且多数目标项目不要求 GRE。",ty:"event",s:"ETS — GRE Subject Scores",u:"https://www.ets.org/gre/test-takers/subject-tests/scores/get-scores.html"},
+        {d:"2027-04-22",cat:"berk",t:"Berkeley 春季校内面试（OCI）结束",n:"",ty:"event",s:"Berkeley Career Engagement — On-Campus Interviews",u:"https://career.berkeley.edu/employers/recruit-at-cal/on-campus-interviews/"},
+        {d:"2027-04-26",e:"2027-04-30",cat:"conf",t:"ICLR 2027 · 旧金山 Moscone 中心",n:"就在湾区，GLOBE 学期内可现场参加。",ty:"event",s:"ICLR 2027 Dates",u:"https://iclr.cc/Conferences/2027/Dates"},
+        {d:"2027-04-27",dl:"2027 年 4 月 27 日左右（推算）",cat:"visa",t:"F-1 签证最早可签发日（按 8 月 25 日开学倒推 120 天）",n:"前提是已拿到 I-20；拿到后尽快缴 SEVIS 费、约面签。最早入境日约为 7 月 26 日（提前 30 天）。",ty:"open",f:["calc"],s:"Belmont University — F-1 说明",u:"https://www.Belmont.edu/international-students/immigration/f-1.html"},
+        {d:"2027-04-30",cat:"apply",t:"HKU 研究型第一轮 Clearing 与 MSc CS Clearing 截止；Northwestern MS Robotics 最终截止",n:"同日：CUHK MSc AI for Science 截止；CUHK CSE 第三轮面试；HKU 研究型第二轮 Clearing 5 月 1 日开放、8 月 31 日关闭。",ty:"hard",s:"Northwestern Robotics Admissions",u:"https://www.mccormick.northwestern.edu/robotics/admissions/"},
+        {d:"2027-04-30",cat:"conf",t:"RSS 2027 录用通知",n:"Camera-ready 5 月 14 日。",ty:"notice",s:"RSS 2027 CFP",u:"https://roboticsconference.org/information/cfp/"},
+        {d:"2027-04-30",cat:"berk",t:"Berkeley 春季正式课程结束",n:"5 月 3–7 日阅读/复习周，5 月 10–14 日期末考试。",ty:"event",s:"Berkeley Registrar 学年日历 (PDF)",u:"https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf"},
+
+        /* ============ 2027 年 5 月 ============ */
+        {d:"2027-05-01",cat:"apply",t:"Michigan MS 录取回复截止；HKU 第二轮 Clearing 开放",n:"",ty:"reply",s:"Michigan CSE Admissions",u:"https://cse.engin.umich.edu/academics/graduate/admissions/"},
+        {d:"2027-05-01",cat:"apply",t:"UIUC Professional MCS 秋季截止",n:"注意与研究型 MS/PhD（12 月 15 日）区分。",ty:"hard",s:"UIUC Siebel School — Deadlines",u:"https://siebelschool.illinois.edu/admissions/graduate/application-deadlines"},
+        {d:"2027-05-01",e:"2027-05-05",cat:"world",t:"劳动节假期（5 月 1–5 日，5 月 8 日补班）",n:"",ty:"event",s:"中国政府网（国务院通知）",u:"https://english.www.gov.cn/policies/latestreleases/202611/06/content_WS6aed74dcc6d00ca5f9a0e22e.html"},
+        {d:"2027-05-03",cat:"conf",t:"ICML 2027 决定公布",n:"同日 Berkeley 访问学生 Info Session。",ty:"notice",s:"ICML 2027 CFP",u:"https://icml.cc/Conferences/2027/CallForPapers"},
+        {d:"2027-05-03",e:"2027-05-07",cat:"berk",t:"Berkeley 阅读 / 复习 / 诵读周（RRR）",n:"",ty:"event",s:"Berkeley Registrar 学年日历 (PDF)",u:"https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf"},
+        {d:"2027-05-10",e:"2027-05-14",cat:"berk",t:"Berkeley 春季期末考试；学期 5 月 14 日结束",n:"GLOBE 学年至此结束。",ty:"event",s:"Berkeley Registrar 学年日历 (PDF)",u:"https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf"},
+        {d:"2027-05-11",cat:"conf",t:"SIGGRAPH 2027 Camera-ready（追踪站日期）",n:"官方页面未确认，行动前复核。",ty:"hard",f:["tracker"],s:"SIGGRAPH 2027 Technical Papers",u:"https://s2027.siggraph.org/program/technical-papers/"},
+        {d:"2027-05-14",cat:"conf",t:"RSS 2027 Camera-ready；ICRA 标准注册截止",n:"",ty:"hard",s:"RSS 2027 CFP",u:"https://roboticsconference.org/information/cfp/"},
+        {d:"2027-05-15",cat:"berk",t:"Berkeley 毕业典礼；GLOBE 春季学期结束",n:"",ty:"event",s:"Berkeley Registrar 学年日历 (PDF)",u:"https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf"},
+        {d:"2027-05-24",cat:"berk",t:"Berkeley 暑期 Session A 与 12W 开始",n:"Session B 6 月 7 日、C 6 月 21 日、D/F 7 月 6 日、E 7 月 26 日开始，多数于 8 月 13 日结束。同日 NASA OSTEM Fall 2027 轮截止（仅限美国公民）。",ty:"event",s:"Berkeley Summer Sessions",u:"https://summer.berkeley.edu/"},
+        {d:"2027-05-24",e:"2027-05-28",cat:"conf",t:"ICRA 2027 · 首尔 COEX（仅线下）",n:"机器人领域旗舰会议。",ty:"event",s:"ICRA 2027 CFP",u:"https://2027.ieee-icra.org/contribute/call-for-icra-2027-papers-now-accepting-submissions/"},
+        {d:"2027-05-31",cat:"apply",t:"港中深 SDS 硕士滚动申请窗口关闭",n:"数据科学 / 金融工程 / CS / 统计 / AI / AI and Robotics 等项目，2026 年 9 月 1 日起滚动审理。港中深 MSc CIE 入学奖学金（2025 标准）：全额 ¥288,000 / 特等 ¥150,000 / 一等 ¥90,000 / 二等 ¥60,000 / 三等 ¥30,000，申请费 ¥600；2027 周期批次日期以 pgapply 系统为准。",ty:"hard",s:"CUHK-Shenzhen SDS",u:"https://sds.cuhk.edu.cn/en"},
+        {d:"2027-05-05",dl:"2027 年 5 月（估计）",cat:"conf",t:"NeurIPS 2027 论文截止——尚未公布",n:"估计 5 月上中旬（追踪站有 5 月 3 日摘要/5 日全文与 5 月 14 日/21 日两种版本）；NeurIPS 2027 定于 2027 年 12 月在欧洲举行，城市待公布。",ty:"hard",f:["tba"],s:"NeurIPS Future Meetings",u:"https://neurips.cc/Conferences/FutureMeetings"},
+        {d:"2027-05-27",dl:"2027 年 5 月下旬（估计）",cat:"conf",t:"CoRL 2027 论文截止——尚未公布",n:"按 2026 年 5 月 28–29 日模式估计；日期与地点均待公布，预计 2027 年 11 月初举行。",ty:"hard",f:["tba"],s:"CoRL",u:"https://www.corl.org/"},
+        {d:"2027-05-20",dl:"2027 年 3–5 月",cat:"schol",t:"Schwarzman Scholars 2028–29：中国通道 3–5 月、全球通道 4–9 月开放",n:"清华苏世民书院，中国护照持有者走中国通道；项目 2028 年 8 月开始。2027–28 届已于 2026 年关闭。",ty:"open",s:"Schwarzman Scholars Admissions",u:"https://www.schwarzmanscholars.org/admissions/"},
+
+        /* ============ 2027 年 6 月 ============ */
+        {d:"2027-06-01",cat:"apply",t:"HKUST 授课型 MSc Round 3（本地）截止",n:"同日 Berkeley 访问学生 Info Session。",ty:"hard",s:"HKUST Science — PG Admissions",u:"https://science.hkust.edu.hk/academic_programs/postgrad_prog/research_postgraduate/admissions"},
+        {d:"2027-06-07",cat:"berk",t:"Berkeley 暑期 Session B 开始",n:"",ty:"event",s:"Berkeley Summer Sessions",u:"https://summer.berkeley.edu/"},
+        {d:"2027-06-09",cat:"world",t:"端午节（放假 1 天）",n:"",ty:"event",s:"中国政府网（国务院通知）",u:"https://english.www.gov.cn/policies/latestreleases/202611/06/content_WS6aed74dcc6d00ca5f9a0e22e.html"},
+        {d:"2027-06-15",cat:"apply",t:"Northwestern MS 滚动批节点（6 月 15 日前提交 → 7 月 15 日决定）",n:"滚动审理，名额满可能提前关闭门户。",ty:"hard",s:"Northwestern CS Admissions",u:"https://www.mccormick.northwestern.edu/computer-science/academics/graduate/admissions/"},
+        {d:"2027-06-18",cat:"world",t:"Juneteenth 补休（美国联邦假日，6 月 19 日为周六）",n:"",ty:"event",s:"US Federal Holidays 2027 (OPM)",u:"https://www.calendarpedia.com/holidays/federal-holidays-2027.html"},
+        {d:"2027-06-20",e:"2027-06-25",cat:"conf",t:"CVPR 2027 · 西雅图",n:"视觉领域旗舰会议：Workshop 6 月 20–21 日，主会 6 月 22–25 日（一说主会至 6 月 24 日，会期范围有冲突，临近时以官网为准）。",ty:"event",f:["conflict"],s:"CVPR 2027 CFP",u:"https://cvpr.thecvf.com/Conferences/2027/CallForPapers"},
+        {d:"2027-06-21",cat:"berk",t:"Berkeley 暑期 Session C 开始",n:"",ty:"event",s:"Berkeley Summer Sessions",u:"https://summer.berkeley.edu/"},
+        {d:"2027-06-24",e:"2027-07-25",cat:"world",t:"FIFA 女足世界杯 2027 · 巴西",n:"决赛 7 月 25 日在里约马拉卡纳球场。",ty:"event",s:"FIFA",u:"https://www.fifa.com/en/tournaments/mens/worldcup/2030/articles/everything-you-need-to-know"},
+
+        /* ============ 2027 年 7 月 ============ */
+        {d:"2027-07-01",cat:"apply",t:"UW Allen School PMP MS 秋季截止",n:"专业硕士项目（PMP），与研究型 PhD（2026 年 12 月 15 日）区分。",ty:"hard",s:"UW Allen CSE PhD Admissions",u:"https://www.cs.washington.edu/academics/graduate/phd-program/phd-admissions/how-apply/"},
+        {d:"2027-07-05",cat:"world",t:"美国独立日补休（7 月 4 日为周日）",n:"",ty:"event",s:"US Federal Holidays 2027 (OPM)",u:"https://www.calendarpedia.com/holidays/federal-holidays-2027.html"},
+        {d:"2027-07-06",e:"2027-07-11",cat:"conf",t:"RSS 2027 · 雅典",n:"",ty:"event",s:"RSS 2027 CFP",u:"https://roboticsconference.org/information/cfp/"},
+        {d:"2027-07-06",cat:"berk",t:"Berkeley 暑期 Session D 与 F 开始",n:"Session E 于 7 月 26 日开始。",ty:"event",s:"Berkeley Summer Sessions",u:"https://summer.berkeley.edu/"},
+        {d:"2027-07-15",cat:"conf",t:"ICCV 2027 Demo 截止",n:"Demo 通知 8 月 15 日。",ty:"hard",s:"ICCV 2027 Dates",u:"https://iccv.thecvf.com/Conferences/2027/Dates"},
+        {d:"2027-07-25",cat:"world",t:"女足世界杯决赛 · 马拉卡纳球场",n:"",ty:"event",s:"FIFA",u:"https://www.fifa.com/en/tournaments/mens/worldcup/2030/articles/everything-you-need-to-know"},
+        {d:"2027-07-26",cat:"visa",t:"F-1 最早入境日（开学前 30 天，推算）；Berkeley 暑期 Session E 开始",n:"按 Fall 2027 开学 8 月 25 日倒推。",ty:"open",f:["calc"],s:"Pasadena City College — Visa",u:"https://pasadena.edu/academics/international-students/apply/visa.php"},
+        {d:"2027-07-01",dl:"2027 年 7–8 月（估计）",cat:"job",t:"中国 2028 届秋招提前批开放",n:"主赛季 7–11 月、最忙 9–11 月；提前批多在 7–8 月（如拼多多、大疆 Trailblazer、快手往年模式）。各公司 2027 年确切日期尚未公布。美国大厂 Summer 2027 实习多在 2026 年 7–9 月已开放并滚动关闭，初创与中小公司岗位会持续放出至 2027 年春季。",ty:"open",f:["tba"],s:"China Campus Recruiting Overview",u:"https://heynatively.com/companies/country/china"},
+        {d:"2027-07-31",e:"2027-08-06",cat:"conf",t:"ICML 2027 · 里约热内卢 Riocentro",n:"主会 8 月 2–4 日在该会期内。",ty:"event",s:"ICML 2027 CFP",u:"https://icml.cc/Conferences/2027/CallForPapers"},
+
+        /* ============ 2027 年 8 月 ============ */
+        {d:"2027-08-02",cat:"world",t:"日全食（路径经埃及 / 西班牙南部）",n:"多家媒体报道；出行规划前请以 NASA 日食页面核实。",ty:"event",f:["verify"],s:"2027 Major Events Roundup",u:"https://onpointgist.com/2026/11/26/five-major-events-to-watch-out-for-in-2027-including-total-solar-eclipse/"},
+        {d:"2027-08-08",e:"2027-08-12",cat:"conf",t:"SIGGRAPH 2027 · 阿纳海姆",n:"图形学旗舰会议。",ty:"event",s:"SIGGRAPH 2027 Technical Papers",u:"https://s2027.siggraph.org/program/technical-papers/"},
+        {d:"2027-08-15",cat:"conf",t:"ICCV 2027 Demo 通知",n:"同日前后为 Berkeley 研究生宿舍往年入住时间（往年模式：8 月 15 日）。",ty:"notice",s:"ICCV 2027 Dates",u:"https://iccv.thecvf.com/Conferences/2027/Dates"},
+        {d:"2027-08-01",dl:"2027 年 8 月中（往年模式）",cat:"apply",t:"HKUST 2027 年注册入学（8 月中）",n:"研究型 Offer 滚动发放至 8 月。",ty:"event",f:["tba"],s:"HKUST Science — PG Admissions",u:"https://science.hkust.edu.hk/academic_programs/postgrad_prog/research_postgraduate/admissions"},
+        {d:"2027-08-15",dl:"2027 年 8 月中（估计）",cat:"schol",t:"AAUW 国际奖学金 2028–29 预计开放——本档案不符合资格",n:"2027–28 周期为 2026 年 8 月 17 日–9 月 17 日，据此估计下一周期 2027 年 8 月中开放，日期未公布；该项目仅限女性。",ty:"open",f:["tba","inelig"],s:"AAUW International Fellowships",u:"https://www.aauw.org/resources/programs/fellowships-grants/aauw-international-fellowships/"},
+        {d:"2027-08-18",cat:"berk",t:"Berkeley Fall 2027 学期开始",n:"8 月 25 日正式上课。",ty:"event",s:"Berkeley Registrar 2027–28 日历 (PDF)",u:"https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2027-28.pdf"},
+        {d:"2027-08-25",cat:"berk",t:"Berkeley Fall 2027 正式上课",n:"研究生新学期开始；F-1 的 120 天 / 30 天倒推均以此为锚。Add/Drop 截止 9 月 8 日。",ty:"event",s:"Berkeley Registrar 2027–28 日历 (PDF)",u:"https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2027-28.pdf"},
+        {d:"2027-08-31",cat:"apply",t:"HKU 研究型第二轮 Clearing 关闭",n:"Fall 2027 港校申请至此全部收尾。",ty:"hard",s:"HKU Graduate School",u:"https://gradsch.hku.hk/prospective_students/application/application_period"},
+        {d:"2027-08-01",dl:"2027 年夏季",cat:"schol",t:"Knight-Hennessy 2028 届开放申请（Stanford）",n:"2027 届已于 2026 年 10 月 6 日 13:00 PT 关闭（要求本科毕业于 2020 年 1 月之后）；2028 届截止待公布，按往年估计 10 月初。",ty:"open",f:["tba"],s:"Knight-Hennessy Scholars",u:"https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines"},
+
+        /* ============ 2027 年 9 月 ============ */
+        {d:"2027-09-06",cat:"world",t:"Labor Day（美国联邦假日）",n:"",ty:"event",s:"US Federal Holidays 2027 (OPM)",u:"https://www.calendarpedia.com/holidays/federal-holidays-2027.html"},
+        {d:"2027-09-08",cat:"berk",t:"Berkeley Fall 2027 Add/Drop 截止",n:"已调整至第三周 / 开课第十日。",ty:"hard",s:"Berkeley Registrar 2027–28 日历 (PDF)",u:"https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2027-28.pdf"},
+        {d:"2027-09-15",cat:"world",t:"中秋节（放假 1 天）",n:"国庆假期 10 月 1–7 日在窗口之外；调休补班 9 月 26 日、10 月 9 日。",ty:"event",s:"中国政府网（国务院通知）",u:"https://english.www.gov.cn/policies/latestreleases/202611/06/content_WS6aed74dcc6d00ca5f9a0e22e.html"},
+        {d:"2027-09-20",cat:"apply",t:"ETH Zurich 秋季学期开始",n:"来自二级来源；ETH MSc 外国本科窗口为 2026 年 11 月 1–30 日（已关闭，无迟交），决定已于 3 月底公布。",ty:"event",f:["verify"],s:"ETH eApply",u:"https://www.lehrbetrieb.ethz.ch/eApply/ealogin.view"},
+        {d:"2027-09-26",cat:"world",t:"国庆调休补班（周日上班）",n:"",ty:"event",s:"中国政府网（国务院通知）",u:"https://english.www.gov.cn/policies/latestreleases/202611/06/content_WS6aed74dcc6d00ca5f9a0e22e.html"},
+        {d:"2027-09-27",e:"2027-10-01",cat:"conf",t:"IROS 2027 · 佛罗伦萨",n:"机器人领域旗舰会议，会期跨出本时间线窗口。",ty:"event",s:"IROS 2027",u:"https://2027.ieee-iros.org/"},
+        {d:"2027-09-01",dl:"2027 年 9 月起",cat:"job",t:"中国秋招主赛季（9–11 月最忙）",n:"以西门子等往年节奏为例：9–10 月投递、10 月筛选、10 月中下旬–11 月面试、11 月发 Offer；各公司 2027 年确切日期待公布。Berkeley 秋季 EECS 招聘会往年在 9 月初（2025 年为 9 月 2–3 日），2027 年日期待公布。",ty:"open",f:["tba"],s:"Siemens Campus Recruiting",u:"https://www.siemens.com/en-us/company/jobs/campus-recruiting/"},
+        {d:"2027-09-01",dl:"2027 年 9 月（日期待公布）",cat:"apply",t:"Fall 2028 各校申请陆续开放",n:"按 Stanford / MIT / CMU 往年模式多在 9 月开放，具体日期在检索时尚未公布；下一轮申请季开始。",ty:"open",f:["tba"],s:"Knight-Hennessy Scholars（开放节奏参考）",u:"https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines"}
+      ];
+
+      var FLAG_LABEL = { tba: "待公布 · 估计", conflict: "日期有冲突", verify: "待核实", inelig: "不符合资格", calc: "推算日期", tracker: "追踪站日期" };
+      var MONTHS = [
+        {k:"2026-12", zh:"2026 年 12 月", en:"DECEMBER 2026", sm:"12月"},
+        {k:"2027-01", zh:"2027 年 1 月", en:"JANUARY 2027", sm:"1月"},
+        {k:"2027-02", zh:"2027 年 2 月", en:"FEBRUARY 2027", sm:"2月"},
+        {k:"2027-03", zh:"2027 年 3 月", en:"MARCH 2027", sm:"3月"},
+        {k:"2027-04", zh:"2027 年 4 月", en:"APRIL 2027", sm:"4月"},
+        {k:"2027-05", zh:"2027 年 5 月", en:"MAY 2027", sm:"5月"},
+        {k:"2027-06", zh:"2027 年 6 月", en:"JUNE 2027", sm:"6月"},
+        {k:"2027-07", zh:"2027 年 7 月", en:"JULY 2027", sm:"7月"},
+        {k:"2027-08", zh:"2027 年 8 月", en:"AUGUST 2027", sm:"8月"},
+        {k:"2027-09", zh:"2027 年 9 月", en:"SEPTEMBER 2027", sm:"9月"}
+      ];
+
+      function parseD(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+      function todayStart(){ var n=new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+      function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+      function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+      var WD = ["周日","周一","周二","周三","周四","周五","周六"];
+
+      var doneSet = {};
+      var state = { cat: "all", q: "", hidePast: false, hardOnly: false };
+
+      function isPast(e){
+        var end = e.e ? parseD(e.e) : parseD(e.d);
+        return end < todayStart();
+      }
+      function countdown(e){
+        var diff = daysBetween(todayStart(), parseD(e.d));
+        if (diff < 0) return null;
+        if (diff === 0) return {txt:"就是今天", cls:""};
+        if (diff === 1) return {txt:"明天", cls:""};
+        if (diff <= 30) return {txt:"还有 "+diff+" 天", cls:""};
+        if (diff <= 90) return {txt:"还有 "+diff+" 天", cls:"soon"};
+        return {txt:"还有 "+diff+" 天", cls:"far"};
+      }
+
+      function renderStats(){
+        var hard = E.filter(function(e){return e.ty==="hard"||e.ty==="reply";});
+        var upcoming = hard.filter(function(e){return !isPast(e);});
+        var tba = E.filter(function(e){return e.f && e.f.indexOf("tba")>=0;});
+        var el = document.getElementById("stats");
+        el.innerHTML =
+          '<div class="stat"><b>'+E.length+'</b><span>时间线条目</span></div>'+
+          '<div class="stat"><b>'+hard.length+'</b><span>硬截止 / 回复截止</span></div>'+
+          '<div class="stat warn"><b>'+upcoming.length+'</b><span>尚未到期的硬截止</span></div>'+
+          '<div class="stat"><b>'+tba.length+'</b><span>待公布（估计）条目</span></div>'+
+          '<div class="stat"><b id="doneStat">0 / '+E.length+'</b><span>已标记处理（本次打开内有效）</span></div>';
+        var max = 0, counts = {};
+        MONTHS.forEach(function(m){ counts[m.k]=0; });
+        E.forEach(function(e){ var k=e.d.slice(0,7); if(counts[k]!=null){ counts[k]++; if(counts[k]>max) max=counts[k]; } });
+        var gb = document.getElementById("glanceBars");
+        gb.innerHTML = MONTHS.map(function(m){
+          var c = counts[m.k];
+          var h = Math.max(8, Math.round(c/max*64));
+          return '<div class="gbar'+(c===max?" hot":"")+'"><span class="n">'+c+'</span><div class="col" style="height:'+h+'px"></div><span class="m">'+m.sm+'</span></div>';
+        }).join("");
+        var now = new Date();
+        document.getElementById("todayNote").textContent =
+          "今天是 "+now.getFullYear()+" 年 "+(now.getMonth()+1)+" 月 "+now.getDate()+" 日（"+WD[now.getDay()]+")——时间线自 2026 年 12 月 1 日起，至 2027 年 9 月 30 日止。已过期的条目会变淡显示。";
+      }
+
+      function renderNext(){
+        var t = todayStart();
+        var list = E.filter(function(e){
+          return (e.ty==="hard"||e.ty==="reply"||e.ty==="open") && parseD(e.d) >= t;
+        }).sort(function(a,b){ return parseD(a.d)-parseD(b.d); }).slice(0,6);
+        var g = document.getElementById("nextGrid");
+        if(!list.length){ g.innerHTML = '<p class="sub">窗口内已无未到期的重要节点。</p>'; return; }
+        g.innerHTML = list.map(function(e){
+          var diff = daysBetween(t, parseD(e.d));
+          var cd = diff===0 ? "今天" : diff+" <small>天后</small>";
+          var dstr = e.dl ? e.dl : (e.d.replace(/-/g," / ")+(e.e? " – "+e.e.slice(5).replace(/-/g," / "):""));
+          return '<article class="next-card"><div class="cd">'+cd+'</div><div class="t">'+esc(e.t)+'</div><div class="d">'+esc(dstr)+' · '+CATS[e.cat]+' · '+TYPES[e.ty]+'</div></article>';
+        }).join("");
+      }
+
+      function renderChips(){
+        var counts = { all: E.length };
+        Object.keys(CATS).forEach(function(k){ counts[k]=0; });
+        E.forEach(function(e){ counts[e.cat]++; });
+        var html = '<button class="chip" data-cat="all" aria-pressed="'+(state.cat==="all")+'">全部 <span class="cnt">'+counts.all+'</span></button>';
+        Object.keys(CATS).forEach(function(k){
+          html += '<button class="chip" data-cat="'+k+'" aria-pressed="'+(state.cat===k)+'"><span class="dot" style="background:var(--cat-'+k+')"></span>'+CATS[k]+' <span class="cnt">'+counts[k]+'</span></button>';
+        });
+        var c = document.getElementById("chips");
+        c.innerHTML = html;
+        Array.prototype.forEach.call(c.querySelectorAll(".chip"), function(btn){
+          btn.addEventListener("click", function(){
+            state.cat = btn.getAttribute("data-cat");
+            renderChips(); renderTimeline();
+          });
+        });
+      }
+
+      function entryMatches(e){
+        if (state.cat!=="all" && e.cat!==state.cat) return false;
+        if (state.hidePast && isPast(e)) return false;
+        if (state.hardOnly && !(e.ty==="hard"||e.ty==="reply")) return false;
+        if (state.q){
+          var hay = (e.t+" "+e.n+" "+CATS[e.cat]).toLowerCase();
+          if (hay.indexOf(state.q.toLowerCase())<0) return false;
+        }
+        return true;
+      }
+      function dateCell(e){
+        var d = parseD(e.d);
+        var dayHtml;
+        if (e.dl){
+          dayHtml = '<div class="day">'+d.getDate()+'<small> 日</small></div><div class="approx">约 · '+WD[d.getDay()]+'</div>';
+        } else if (e.e){
+          var de = parseD(e.e);
+          var endLbl = (de.getMonth()===d.getMonth()) ? String(de.getDate()) : (de.getMonth()+1)+"/"+de.getDate();
+          dayHtml = '<div class="day">'+d.getDate()+'<small>–</small>'+endLbl+'</div><div class="wd">'+WD[d.getDay()]+' 起</div>';
+        } else {
+          dayHtml = '<div class="day">'+d.getDate()+'</div><div class="wd">'+WD[d.getDay()]+'</div>';
+        }
+        return '<div class="date">'+dayHtml+'</div>';
+      }
+      function entryHtml(e, idx){
+        var badges = '<span class="badge'+(e.ty==="hard"||e.ty==="reply"?" hard":"")+'">'+TYPES[e.ty]+'</span>';
+        (e.f||[]).forEach(function(f){
+          badges += '<span class="badge '+(f==="tba"||f==="tracker"||f==="calc"?"tba":f==="inelig"?"inelig":f==="conflict"?"conflict":"")+'">'+FLAG_LABEL[f]+'</span>';
+        });
+        var cd = countdown(e);
+        var cdHtml = (!isPast(e) && (e.ty==="hard"||e.ty==="reply") && cd) ? '<div class="count '+cd.cls+'">'+cd.txt+'</div>' : "";
+        var srcHtml = e.s ? '<p class="src">来源：'+(e.u ? '<a href="'+e.u+'" target="_blank" rel="noopener">'+esc(e.s)+'</a>' : esc(e.s))+'</p>' : "";
+        var done = !!doneSet[idx];
+        return '<article class="entry'+(isPast(e)?" past":"")+(done?" done":"")+'" data-idx="'+idx+'">'
+          + dateCell(e)
+          + '<div class="body"><div class="meta"><span class="cat" style="color:var(--cat-'+e.cat+')"><i style="background:var(--cat-'+e.cat+')"></i>'+CATS[e.cat]+'</span>'+badges+'</div>'
+          + '<h4>'+esc(e.t)+'</h4>'
+          + (e.n ? '<p class="note">'+esc(e.n)+'</p>' : "")
+          + srcHtml
+          + '</div>'
+          + '<div>'+cdHtml+'<button class="done-btn" data-done="'+idx+'" aria-pressed="'+done+'" aria-label="标记已处理" title="标记已处理">✓</button></div>'
+          + '</article>';
+      }
+      function renderTimeline(){
+        var main = document.getElementById("timeline");
+        var any = false;
+        var html = MONTHS.map(function(m){
+          var items = [];
+          E.forEach(function(e, idx){ if (e.d.slice(0,7)===m.k && entryMatches(e)) items.push({e:e, idx:idx}); });
+          items.sort(function(a,b){ return parseD(a.e.d)-parseD(b.e.d); });
+          if (!items.length) return "";
+          any = true;
+          return '<section class="month"><div class="month-head"><h3>'+m.zh+'</h3><span class="en">'+m.en+'</span><span class="mc">'+items.length+' 条</span></div><div class="entries">'
+            + items.map(function(it){ return entryHtml(it.e, it.idx); }).join("")
+            + '</div></section>';
+        }).join("");
+        main.innerHTML = html;
+        document.getElementById("noresult").style.display = any ? "none" : "block";
+        Array.prototype.forEach.call(main.querySelectorAll(".done-btn"), function(btn){
+          btn.addEventListener("click", function(){
+            var idx = btn.getAttribute("data-done");
+            doneSet[idx] = !doneSet[idx];
+            btn.setAttribute("aria-pressed", doneSet[idx]);
+            btn.closest(".entry").classList.toggle("done", doneSet[idx]);
+            var n = Object.keys(doneSet).filter(function(k){return doneSet[k];}).length;
+            var ds = document.getElementById("doneStat");
+            if (ds) ds.textContent = n+" / "+E.length;
+          });
+        });
+      }
+
+      document.getElementById("q").addEventListener("input", function(ev){ state.q = ev.target.value.trim(); renderTimeline(); });
+      document.getElementById("hidePast").addEventListener("change", function(ev){ state.hidePast = ev.target.checked; renderTimeline(); });
+      document.getElementById("hardOnly").addEventListener("change", function(ev){ state.hardOnly = ev.target.checked; renderTimeline(); });
+
+      renderStats();
+      renderNext();
+      renderChips();
+      renderTimeline();
+    </script>
+  </body>
+</html>
