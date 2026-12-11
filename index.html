@@ -149,18 +149,27 @@
       .noresult { display: none; padding: 34px 0; text-align: center; color: var(--ink-2); }
 
       /* ---------- Timeline ---------- */
-      .month { margin-top: 34px; }
+      .month { margin-top: 14px; }
       .month-head {
-        display: flex; align-items: baseline; gap: 12px;
-        position: sticky; top: 118px; z-index: 10;
-        background: color-mix(in srgb, var(--bg) 90%, transparent);
-        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-        padding: 6px 0 8px;
+        display: flex; align-items: baseline; gap: 12px; width: 100%;
+        background: var(--surface); color: var(--ink); font: inherit; text-align: left;
+        border: 1px solid var(--line); border-radius: 12px;
+        padding: 14px 16px; cursor: pointer;
       }
+      .month-head:hover { border-color: var(--ink-3); }
+      .month-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       .month-head h3 { font-family: "Noto Serif SC", serif; font-size: 22px; font-weight: 900; margin: 0; }
       .month-head .en { color: var(--ink-3); font-size: 12.5px; letter-spacing: .08em; }
-      .month-head .mc { margin-left: auto; font-size: 12.5px; color: var(--ink-2); }
-      .entries { border-top: 2px solid var(--ink); }
+      .month-head .mc { margin-left: auto; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+      .month-head .chev {
+        flex: none; width: 10px; height: 10px; align-self: center;
+        border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2);
+        transform: rotate(-45deg); transition: transform .2s ease;
+      }
+      .month.open .month-head .chev { transform: rotate(45deg); }
+      .month .entries { display: none; }
+      .month.open .entries { display: block; }
+      .entries { border-top: 2px solid var(--ink); margin-top: 10px; }
       .entry {
         display: grid; grid-template-columns: 74px 1fr auto; gap: 14px;
         padding: 15px 4px; border-bottom: 1px solid var(--line); align-items: start;
@@ -214,7 +223,6 @@
       @media (max-width: 640px) {
         .entry { grid-template-columns: 56px 1fr auto; gap: 10px; }
         .entry .date .day { font-size: 21px; }
-        .month-head { top: 128px; }
         .masthead { padding-top: 30px; }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -226,8 +234,6 @@
     <div class="wrap">
       <header class="masthead">
         <p class="range">2026<span class="thin"> 年 </span>12<span class="thin"> 月 — </span>2027<span class="thin"> 年 </span>9<span class="thin"> 月</span></p>
-        <h1>人生时间线 · 申请季与新学期</h1>
-        <p class="profile">王子涵（Zihan Wang）——港中深计算机工程本科，2026–27 学年在 UC Berkeley 参加 GLOBE 项目；Fall 2027 申请 EECS / CS / Robotics / AI 研究生，研究方向为 3D 视觉、3D Gaussian Splatting、机器人视觉与空间智能。这一页汇总这十个月里与申请、奖学金、学术会议、就业实习、Berkeley 日程和社会事件有关的关键日期。</p>
         <div class="rule"></div><div class="rule2"></div>
         <div class="stats" id="stats"></div>
       </header>
@@ -509,6 +515,7 @@
 
       var doneSet = {};
       var state = { cat: "all", q: "", hidePast: false, hardOnly: false };
+      var openMonths = {}; /* default: every month collapsed; click header to expand */
 
       function isPast(e){
         var end = e.e ? parseD(e.e) : parseD(e.d);
@@ -634,12 +641,20 @@
           items.sort(function(a,b){ return parseD(a.e.d)-parseD(b.e.d); });
           if (!items.length) return "";
           any = true;
-          return '<section class="month"><div class="month-head"><h3>'+m.zh+'</h3><span class="en">'+m.en+'</span><span class="mc">'+items.length+' 条</span></div><div class="entries">'
+          var open = !!openMonths[m.k];
+          return '<section class="month'+(open?" open":"")+'"><button type="button" class="month-head" data-month="'+m.k+'" aria-expanded="'+open+'" aria-label="'+m.zh+'，点击'+(open?"收起":"展开")+'"><h3>'+m.zh+'</h3><span class="en">'+m.en+'</span><span class="mc">'+items.length+' 条 · '+(open?"收起":"展开")+'</span><span class="chev" aria-hidden="true"></span></button><div class="entries">'
             + items.map(function(it){ return entryHtml(it.e, it.idx); }).join("")
             + '</div></section>';
         }).join("");
         main.innerHTML = html;
         document.getElementById("noresult").style.display = any ? "none" : "block";
+        Array.prototype.forEach.call(main.querySelectorAll(".month-head"), function(btn){
+          btn.addEventListener("click", function(){
+            var k = btn.getAttribute("data-month");
+            openMonths[k] = !openMonths[k];
+            renderTimeline();
+          });
+        });
         Array.prototype.forEach.call(main.querySelectorAll(".done-btn"), function(btn){
           btn.addEventListener("click", function(){
             var idx = btn.getAttribute("data-done");

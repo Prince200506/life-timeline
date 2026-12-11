@@ -1,6 +1,6 @@
 # 人生时间线 · Life Timeline
 
-Zihan Wang 的个人时间线：2026-12-10 至 2027-09-30 的关键节点，
+个人时间线：2026-12-10 至 2027-09-30 的关键节点，
 以及之后的人生经历记录。
 
 - 在线查看（GitHub Pages）：https://prince200506.github.io/life-timeline/
